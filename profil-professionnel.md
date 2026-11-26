@@ -4,7 +4,7 @@
 
 **Architecte logiciel / Architecte applicatif · Tech Lead · Développeur backend senior · Direction technique / CTO (PME & SaaS)**  
 **Perpignan · Occitanie · France | Présentiel local, hybride régional, télétravail intégral**  
-**Version publique : 20 octobre 2026**
+**Version publique : 26 novembre 2026**
 
 > **Ce document est conçu pour être interrogé avec un assistant IA (LLM).** Il contient des informations structurées sur mon parcours, mes responsabilités, mes projets et les technologies que j'ai réellement pratiquées. Il complète mon CV synthétique, sans le remplacer.
 
@@ -37,6 +37,7 @@ Mon parcours est centré sur la **conception, l'évolution, la reprise et l'expl
 **Domaines d'intervention principaux :**
 
 - Conception et évolution d'architectures SaaS multi-clients, avec isolation des données.
+- Conception de serveurs applicatifs, architectures événementielles et concurrentes, communications interprocessus et supervision de services.
 - Diagnostic, stabilisation et maintenance de systèmes existants ou dégradés.
 - Développement backend, conception d'API et modélisation SQL.
 - Migrations applicatives, transformation et validation de données.
@@ -66,8 +67,8 @@ Conception, développement, évolution et exploitation d'une plateforme de gesti
 
 ## Solutions embarquées et temps réel
 
-- Conception d'une distribution **Linux embarquée de moins de 32 Mo** pour des équipements dédiés à des connexions VPN sécurisées.
-- Participation à une solution déployée sur **plus de 1 000 boîtiers** ; architecture de serveur central prenant en charge **plus de 250 connexions VPN simultanées**.
+- Contribution au durcissement et à la réduction d'une distribution **Linux embarquée de moins de 32 Mo** pour des équipements dédiés à des connexions VPN sécurisées.
+- Participation à une solution collective déployée sur **plus de 2 000 boîtiers VPN**, chiffre corroboré par les numéros de série retrouvés ; de l'ordre de **1 000 connexions VPN simultanées par serveur** selon les souvenirs de l'époque. Infrastructure centrale répartie entre les environnements notarial et juridique ; nombre exact de serveurs non mémorisé.
 - Développement principal d'une plateforme de téléphonie interactive en **C++**, exploitée en continu ; pics d'environ **50 appels simultanés** et **15 000 heures d'appels par mois**.
 
 Ces éléments concernent des réalisations historiques, pas une déclaration de pratique quotidienne actuelle en C++ ou en Linux embarqué.
@@ -152,34 +153,164 @@ Direction d’une **EURL pendant plus de treize ans** et activité indépendante
 
 **Septembre 2000 – novembre 2008 | Perpignan**
 
-Conception et exploitation de plateformes de téléphonie interactive, de services réseau sécurisés et de systèmes Linux embarqués pour des usages professionnels.
+Recrutement lors du démarrage opérationnel de l'entreprise, avec pour première mission l'étude et la mise en place d'une activité de services Audiotel.
 
-### Plateforme de téléphonie interactive
+Évolution progressive vers des responsabilités d'architecture logicielle, d'exploitation, d'encadrement et de gestion de projets techniques, tout en conservant une activité de développement.
 
-- Architecture et développement principal d'un moteur de services vocaux en **C++**.
-- Intégration téléphonie et applicatif : lignes numériques, signaux **DTMF**, applications déclenchées à réception des appels, traitement de files d'attente et services vocaux.
-- Utilisation de **MySQL** et développement d'interfaces d'administration et de suivi.
-- Constitution de bibliothèques partagées et de modèles d'applications réutilisables.
-- Maintenance et interventions sur une plateforme exploitée **24 h/24, 7 j/7**.
-- Encadrement d'un apprenti ingénieur sur le développement des applications.
+### Conception et développement d'AudioServ — Serveur d'applications téléphoniques
 
-### Équipements VPN et Linux embarqué
+Responsabilité technique de bout en bout de l'activité Audiotel, depuis l'étude des solutions jusqu'à l'exploitation en production.
 
-- Contribution à l'architecture et au développement de boîtiers VPN dédiés.
-- Construction d'un système **Linux embarqué** contraint en espace disque et en écritures sur mémoire flash.
-- Configuration du routage, du NAT et du filtrage via **iptables**.
-- Automatisation du provisionnement d'équipements et de la génération des paramètres de chiffrement.
-- Travaux sur une implémentation VPN issue de **VTUN** : échange de clés **Diffie-Hellman**, chiffrement **AES-256** et correction de défauts de sécurité identifiés.
-- Rédaction de spécifications, suivi technique d'équipe et accompagnement des déploiements.
+- Étude des solutions matérielles et logicielles disponibles, sélection des cartes de téléphonie NMS et mise en place d'une première plateforme.
+- Analyse des limitations des solutions tierces et développement d'un serveur d'applications téléphoniques interne en C++ sous Linux, reposant sur le SDK NMS CT Access.
+- Refonte de l'architecture initiale vers un modèle découplant le serveur des applications métier, inspiré du fonctionnement d'Apache.
+- Conception d'une architecture événementielle et concurrente : threads POSIX, processus indépendants, synchronisation par mutex et communications interprocessus par files de messages.
+- Gestion du cycle de vie des sessions applicatives, des états des appels et des ressources téléphoniques.
+- Routage dynamique des appels vers les applications selon le numéro composé et les paramètres enregistrés en base MySQL.
+- Conception d'une interface de communication orientée messages entre le serveur, les applications et les modules permanents.
+- Supervision des processus applicatifs, journalisation et traçabilité des sessions et des communications.
+- Mise en place, avec un apprenti ingénieur, d'un socle réutilisable de développement applicatif : bibliothèques communes, menus interactifs, gestion des événements, lecture et enregistrement audio.
 
-Une démarche d'évaluation de sécurité était engagée dans le contexte de ce projet ; **aucune certification obtenue n'est revendiquée**.
+L'architecture permettait de faire évoluer indépendamment le moteur téléphonique et les applications métier, tout en mutualisant les ressources matérielles.
 
-### Autres projets systèmes et intégration
+### Applications métier et orchestration de services
 
-- **Web et mobilité terrain :** pilotage technique d'un outil administratif et d'une application mobile pour ordres de travaux ; structuration de fichiers entrants et automatisation d'échanges via **SOAP**.
-- **Serveurs Linux pour PME :** intégration de services Samba, Postfix, DNS, Squid, antivirus, sauvegardes et RAID.
-- **Passerelles réseau :** conception de proxies Linux compacts avec interface d'administration et filtrage d'accès.
-- **Terminaux légers :** systèmes Linux dédiés à l'accès à des bureaux distants par RDP.
+Développement et exploitation, au sein de l'équipe Audiotel, de services destinés à différents secteurs : banque et finance, divertissement, télécommunications, météorologie, tourisme et consultation téléphonique.
+
+Principale réalisation : une plateforme de consultation téléphonique reposant sur plusieurs composants applicatifs indépendants et un module permanent d'orchestration.
+
+- Gestion concurrente de conférences téléphoniques.
+- Gestion de files d'attente et attribution dynamique des droits de parole.
+- Allocation et libération dynamique des ressources matérielles.
+- Automatisation des appels sortants à partir des plannings enregistrés en base de données.
+- Gestion des permanences, temporisations, relances et déconnexions.
+- Communication asynchrone entre les composants applicatifs.
+- Personnalisation des services et des messages d'accueil selon le numéro appelé.
+- Administration vocale à distance et production de statistiques d'activité.
+
+Autres réalisations de l'activité Audiotel : serveurs vocaux d'information, distribution de contenus mobiles, génération dynamique de bulletins météorologiques et services d'information multilingues.
+
+Les développements étaient répartis entre les membres de l'équipe, avec une responsabilité personnelle principalement centrée sur le serveur, ses modules et l'exploitation.
+
+### Infrastructure, supervision et continuité de service
+
+Responsabilité directe de l'infrastructure Audiotel :
+
+- Installation des cartes de téléphonie et configuration des accès RNIS.
+- Installation, configuration et administration des serveurs Linux et MySQL.
+- Déploiement des applications, maintenance et diagnostic des incidents.
+- Exploitation d'une plateforme fonctionnant 24 h/24 et 7 j/7.
+- Mise en place, au sein de l'équipe, d'un dispositif de supervision comprenant des contrôles actifs des services matériels, la détection des défaillances, le redémarrage automatique, les alertes SMS et l'administration à distance.
+- Journalisation et suivi de l'état de fonctionnement des services.
+
+**Repères de production :**
+
+- Environ 10 000 heures d'appels mensuelles en moyenne.
+- Jusqu'à 15 000 heures d'appels mensuelles en pointe.
+- Environ 50 appels simultanés en période de pointe.
+
+### Développement web, applications métier et système d'information interne
+
+- Reprise et évolution du back-office PHP de l'entreprise.
+- Développement de modules de gestion des contacts, des stocks et des statistiques Audiotel.
+- Intégration de la gestion des composants matériels, des numéros de série, des expéditions et de l'affectation des appliances aux clients.
+- Développement d'un jeu promotionnel mobile utilisant PHP pour générer dynamiquement des documents WML destinés aux terminaux WAP.
+- Contribution à un système de gestion des ordres de travaux pour un prestataire du secteur des télécommunications : extraction, transformation et intégration de données dans une application métier existante.
+
+### Linux embarqué et industrialisation des appliances réseau
+
+Contribution à la conception et à l'évolution du socle logiciel Linux utilisé par les appliances réseau de l'entreprise.
+
+- Durcissement et réduction de l'empreinte de la distribution et du noyau Linux.
+- Travaux sur des systèmes embarqués soumis à des contraintes de stockage sur CompactFlash, avec une distribution de moins de 32 Mo.
+- Réduction des écritures sur les supports de stockage.
+- Séparation des environnements de développement et d'exécution : suppression des outils de compilation et réduction de la taille des binaires et bibliothèques de production.
+- Travaux de routage, NAT et filtrage réseau avec iptables.
+- Participation à une chaîne collective de fabrication et de provisionnement automatisé des équipements par démarrage réseau (Boot-on-LAN / Netboot).
+- Intégration de la traçabilité des équipements avec le système d'information interne.
+
+Les appliances VPN disposaient d'un mécanisme d'activation centralisé, avec transmission séparée d'une clé d'activation et autorisation des échanges cryptographiques après validation de l'équipement.
+
+**Repères de déploiement de la solution collective :**
+
+- Plus de **2 000 boîtiers VPN déployés**, chiffre corroboré par les numéros de série retrouvés dans les archives de correspondance.
+- De l'ordre de **1 000 connexions VPN simultanées par serveur**, selon les souvenirs de l'époque.
+- Infrastructure répartie entre plusieurs serveurs VPN centraux, avec une séparation des environnements destinés aux notaires et aux avocats.
+
+Le nombre exact de serveurs et la volumétrie des connexions simultanées restent incertains.
+
+La conception matérielle, le développement des interfaces d'administration embarquées et la gestion centralisée du parc relevaient d'autres membres de l'équipe.
+
+### Sécurité réseau et cryptographie appliquée
+
+Pilotage technique d'un projet de renforcement de la sécurité du client et du serveur VPN, reposant sur une implémentation dérivée de VTUN.
+
+- Collaboration avec un chercheur universitaire et la DCSSI.
+- Prise en compte des exigences de sécurisation des échanges dès l'établissement de la connexion.
+- Évolution vers une architecture cryptographique hybride associant mécanismes asymétriques, établissement d'un secret partagé par Diffie-Hellman et chiffrement symétrique AES-256.
+- Utilisation de la bibliothèque OpenSSL dans le cadre du projet.
+- Coordination des développements et validation technique.
+- Participation à une démarche d'évaluation de sécurité de niveau EAL4 selon les Critères communs.
+- Supervision de la rédaction de la documentation technique nécessaire à cette évaluation.
+
+**Périmètre réel :** responsabilité de chef de projet technique, sans implémentation personnelle des mécanismes cryptographiques. L'obtention finale de la certification EAL4 n'est pas confirmée.
+
+L'environnement VPN utilisait également Snort, iptables et Nagios pour la sécurité réseau et la supervision des équipements. Leur utilisation relevait de l'équipe technique.
+
+### Pilotage de produits réseau et infrastructure
+
+Intervention en tant que chef de projet technique sur plusieurs produits :
+
+- **NavProxy :** appliance Linux intégrant Squid et une interface d'administration du proxy et du filtrage.
+- **NavBox :** clients légers Linux destinés à l'accès à des environnements de travail distants, sur réseau local ou via VPN.
+- **Serveurs S3 :** serveurs Linux pour PME intégrant Samba, Postfix, DNS, proxy, antivirus, sauvegardes et stockage RAID.
+
+Responsabilités exercées selon les projets : rédaction des cahiers des charges, estimation des charges, répartition des développements, suivi des réalisations, validation technique et encadrement des activités de maintenance.
+
+Ces produits ont également constitué une expérience des contraintes de commercialisation, de fiabilité matérielle, de maintenabilité et d'application des procédures d'exploitation. Leur succès commercial est resté limité, et les serveurs S3 ont rencontré des difficultés récurrentes de fiabilité.
+
+### Gestion de projets techniques et démarche qualité
+
+Pilotage simultané de plusieurs projets, jusqu'à trois en parallèle, en complément des responsabilités de développement et d'exploitation.
+
+- Rédaction de cahiers des charges à partir des orientations définies par la direction technique.
+- Estimation des temps de développement et planification par diagrammes de Gantt.
+- Affectation des ressources, suivi de l'avancement et traitement des difficultés techniques.
+- Participation aux réunions hebdomadaires de suivi et rédaction de comptes rendus.
+- Validation technique des réalisations, distincte de la recette avant commercialisation assurée par le responsable qualité.
+- Participation collective à la mise en place d'une démarche qualité ISO 9000.
+- Utilisation de procédures de développement, de fabrication, de maintenance et de fiches d'actions correctives et préventives.
+- Gestion des sources avec CVS, puis Subversion.
+- Pratiques de gestion des versions, branches, tags, changelogs, environnements de test et procédures de livraison et de retour arrière.
+
+Ces pratiques ont évolué durant la période, avec des niveaux de formalisation et de maturité variables.
+
+### Encadrement, relation client et collaboration technique
+
+- Encadrement d'un apprenti ingénieur pendant trois ans (2003–2006).
+- Formation au développement applicatif, à l'architecture du serveur, au diagnostic et à la maintenance.
+- Transfert de compétences visant à assurer la continuité opérationnelle de l'activité Audiotel pendant les absences.
+- Pilotage fonctionnel de développeurs et encadrement d'activités de maintenance.
+- Participation directe ou partagée aux échanges clients et au cadrage des besoins.
+- Coordination d'un prestataire externe chargé de la production des contenus audio.
+- Assistance technique à distance lors d'incidents complexes, notamment en collaboration avec les opérateurs de télécommunications.
+
+L'organisation reposait sur des responsabilités identifiées, une forte autonomie des développeurs, le partage des connaissances et une collaboration transverse entre les projets.
+
+### Compétences et acquis de la période
+
+- Architecture de serveurs applicatifs et séparation des responsabilités.
+- Programmation concurrente, architecture événementielle et communication interprocessus.
+- Conception de protocoles applicatifs et orchestration de services.
+- Développement C/C++, PHP, SQL et applications web.
+- Administration Linux, systèmes embarqués et optimisation sous contraintes matérielles.
+- Industrialisation des installations et provisionnement d'équipements.
+- Supervision, automatisation de la reprise et maintien en conditions opérationnelles.
+- Pilotage de projets de sécurité et prise en compte d'exigences de certification.
+- Gestion de projets techniques, documentation et démarche qualité.
+- Encadrement, transfert de compétences et relation client.
+
+**Précautions d'interprétation :** cette expérience historique associe des réalisations personnelles, des responsabilités de pilotage et des contributions collectives. Plusieurs éléments architecturaux sont corroborés par les archives logicielles conservées d'AudioServ, de ses applications et de ses outils de supervision, analysées statiquement. Les volumes de production et de déploiement reposent sur les données historiques déclarées. La pratique actuelle des technologies historiques doit être appréciée séparément.
 
 # 4. Travaux récents — IA et ingénierie logicielle (2026)
 
@@ -257,7 +388,7 @@ Il s’agit d’une **responsabilité produit exercée de manière concrète**, 
 - **Supervision de la chaîne de valeur logicielle :** relier besoin, conception, développement, données, livraison, production et support dans un même périmètre de responsabilité.
 - **Maîtrise des risques :** arbitrer entre dette technique, sécurité, disponibilité et développement de fonctionnalités ; organiser stabilisation et migrations.
 - **Infrastructure et exploitation :** sélectionner, déployer et administrer les moyens techniques nécessaires au service applicatif ; recours à des prestataires pour certaines fonctions d’exploitation.
-- **Leadership de proximité :** encadrer et accompagner des développeurs et apprentis, coordonner les interventions, contribuer aux décisions techniques collectives.
+- **Leadership de proximité :** encadrer et accompagner des développeurs et apprentis, organiser le transfert de compétences et la continuité opérationnelle, coordonner les interventions et prestataires, contribuer aux décisions techniques collectives.
 - **Vision produit et contraintes d’entreprise :** expérience de direction d’une EURL, connaissance des enjeux de pérennité, de priorisation et d’adéquation entre moyens et objectifs.
 
 **Positionnement :** ces acquis peuvent être pertinents pour un rôle de **CTO opérationnel / directeur technique dans une PME ou un éditeur SaaS**, en particulier lorsque l’architecture, la production et l’implication dans le produit sont centrales. Les responsabilités de direction de grands départements, les budgets IT de grande entreprise et le pilotage d’équipes nombreuses ne sont **pas documentés** ici.
@@ -275,7 +406,7 @@ Cette section distingue l'expérience d'usage en production, l'expérience en en
 - **JavaScript :** pratique active, notamment sur des interfaces d'applications métier.
 - **Python :** développement d'outils, scripts et transformations de données pour migrations.
 - **Bash :** automatisation et scripts système Linux.
-- **C/C++ :** expérience historique significative en systèmes et services temps réel ; pratique actuelle moins régulière, remise à niveau à prévoir pour une fonction principalement en C++.
+- **C/C++ :** expérience historique significative en systèmes et services temps réel, architecture événementielle, machines à états, threads POSIX, gestion de processus et communications interprocessus par files de messages ; pratique actuelle moins régulière, remise à niveau à prévoir pour une fonction principalement en C++.
 - **API REST :** conception et exploitation ; **SOAP / XML-RPC :** intégration de systèmes métier historiques.
 
 ## Données
@@ -300,13 +431,14 @@ Cette section distingue l'expérience d'usage en production, l'expérience en en
 - **CI/CD :** GitLab CI, Gitea et Drone CI ; automatisation de déploiements.
 - **Apache / Nginx / Caddy :** administration et usage en production, avec profondeur variable selon les outils.
 - **TCP/IP / iptables :** routage, NAT, filtrage réseau et diagnostic.
-- **Sécurité :** pratiques de durcissement, diagnostic de failles et cryptographie appliquée (notamment Diffie-Hellman et AES).
+- **Sécurité :** pratiques de durcissement et diagnostic de failles ; expérience historique de pilotage de travaux de cryptographie appliquée (Diffie-Hellman, AES-256, OpenSSL) et de documentation pour une évaluation EAL4, sans implémentation personnelle des mécanismes cryptographiques ni certification revendiquée.
 
 ## Responsabilités transversales
 
 - Analyse et arbitrage de solutions techniques.
 - Rédaction de cahiers des charges et spécifications.
-- Encadrement d'apprentis ingénieurs et de développeurs juniors et confirmés.
+- Encadrement d'apprentis ingénieurs et de développeurs juniors et confirmés ; transfert de compétences pour assurer la continuité opérationnelle.
+- Expérience historique de planification (Gantt, estimations), validation technique, participation à une démarche qualité ISO 9000 et supervision documentaire dans le cadre d'une évaluation EAL4.
 - Assistance fonctionnelle et technique, formation et accompagnement utilisateurs.
 - Coordination technique de plusieurs projets selon les périodes.
 - Gestion d’incidents en production et maintien en conditions opérationnelles.
@@ -321,10 +453,11 @@ Cette rubrique précise les **outils utilisés** ; leur présence ne vaut pas ce
 - **IA et assistance au développement :** ChatGPT (LLM et analyse), Codex (agent de développement et de test), usage de workflows de spécification et de revue assistés par IA.
 - **IDE :** PhpStorm (développement et maintenance applicative).
 - **Organisation et suivi :** Trello (gestion et suivi de tâches).
-- **Dépôts et gestion de versions :** Git, GitHub (projets et dépôts), GitLab, Gitea ; hébergement de dépôts et gestion des changements.
+- **Dépôts et gestion de versions :** Git, GitHub (projets et dépôts), GitLab, Gitea ; hébergement de dépôts et gestion des changements. CVS et Subversion : usages historiques.
 - **Intégration et livraison :** GitLab CI, Drone CI, runners de déploiement, Docker / Docker Swarm, Traefik et Portainer.
 - **Hébergement et infrastructures :** OVH / OVHcloud et Online.net (hébergement, gestion d’infrastructure et de serveurs) ; administration d’environnements Linux, DNS et services applicatifs.
 - **Échanges entre agents et services :** API, intégrations MCP dans les projets personnels récents.
+- **Environnement technique historique Navista :** SDK NMS CT Access, RNIS, Squid, outils de supervision et de sécurité Snort et Nagios utilisés collectivement, OpenSSL dans le cadre du projet VPN.
 
 # 8. Manière de travailler et environnement recherché
 
