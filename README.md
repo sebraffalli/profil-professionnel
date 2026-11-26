@@ -28,13 +28,13 @@ Ce dépôt met à disposition un **dossier professionnel détaillé**, en compl�
 
 ## Principaux thèmes couverts
 
-Architecture SaaS et applications métier · PHP et backends · MySQL / données · Linux et production · CI/CD · Stabilisation et migrations · Relation client · Gestion de produit · Pilotage technique · Wikobi et ingénierie logicielle assistée par IA.
+Architecture SaaS et applications métier · Serveurs applicatifs et architectures événementielles · PHP et backends · MySQL / données · Linux et production · CI/CD · Stabilisation et migrations · Relation client · Gestion de produit · Pilotage technique · Wikobi et ingénierie logicielle assistée par IA.
 
 ## Précautions d’interprétation
 
 Le contenu est un **dossier déclaratif du candidat** : il ne remplace pas un entretien ni une vérification des références. Une expérience ancienne, un usage ponctuel et une expertise approfondie ne doivent pas être confondus. Les compétences non attestées doivent être présentées comme *non documentées*, sans extrapolation. Les projets personnels récents sont distincts des prestations professionnelles.
 
-**Dernière mise à jour : 20 octobre 2026.**  
+**Dernière mise à jour : 26 novembre 2026.**  
 **Contact :** via le profil LinkedIn depuis lequel ce dépôt est partagé.
 
 © 2026 Sébastien Raffalli. Contenu professionnel public mis à disposition pour consultation et évaluation du profil. Aucun droit de réutilisation commerciale n’est accordé implicitement.
