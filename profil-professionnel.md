@@ -4,7 +4,7 @@
 
 **Architecte logiciel / Architecte applicatif · Tech Lead · Développeur backend senior · Direction technique / CTO (PME & SaaS)**  
 **Perpignan · Occitanie · France | Présentiel local, hybride régional, télétravail intégral**  
-**Version publique : 26 novembre 2026**
+**Version publique : 2 décembre 2026**
 
 > **Ce document est conçu pour être interrogé avec un assistant IA (LLM).** Il contient des informations structurées sur mon parcours, mes responsabilités, mes projets et les technologies que j'ai réellement pratiquées. Il complète mon CV synthétique, sans le remplacer.
 
@@ -48,7 +48,7 @@ Mon parcours est centré sur la **conception, l'évolution, la reprise et l'expl
 - **Gestion de produit logiciel :** compréhension des besoins métier, cadrage des évolutions, arbitrages fonctionnels et techniques, suivi du cycle de vie.
 - **Relation client et utilisateurs :** échanges métiers, accompagnement des déploiements, support, documentation et formation.
 - **Pilotage technique transverse :** articulation entre produit, équipe de développement, infrastructure, sécurité et exploitation.
-- **Ingénierie logicielle assistée par IA :** conception de Wikobi et d’un système de skills spécialisés pour structurer le travail avec des agents LLM.
+- **Ingénierie logicielle assistée par IA :** conception de Wikobi, de workflows spécialisés de spécification, d’architecture, de développement et de tests, et expérimentation d’un agent d’analyse de sécurité du code.
 
 # 2. Repères chiffrés et réalisations
 
@@ -316,38 +316,51 @@ L'organisation reposait sur des responsabilités identifiées, une forte autonom
 
 Les projets ci-dessous relèvent de **travaux personnels récents de conception, de développement et d’expérimentation**. Ils complètent les expériences professionnelles ci-dessus et ne sont pas présentés comme des déploiements clients commerciaux.
 
-## Wikobi — Référentiel de connaissance pour projets logiciels et agents IA
+## Wikobi — Gestion des connaissances et du contexte projet pour agents IA
 
 **Rôle :** initiateur du projet, conception du produit, choix d’architecture, développement et qualification avec assistance d’agents IA. **Dépôt public :** https://github.com/sebraffalli/wikobi
 
-**Problème abordé :** donner à des assistants LLM et agents de développement un référentiel de connaissance projet structuré, contrôlé et exploitable pendant la spécification comme pendant l’implémentation, au lieu de dépendre uniquement d’un historique de conversation ou de fichiers disparates.
+**Objectif :** fournir aux assistants LLM et agents de développement un service de gestion des connaissances et du contexte projet, adossé à Git, permettant de retrouver et de faire évoluer les informations nécessaires à la spécification, à l’architecture et à l’implémentation.
 
-**Travaux et décisions techniques :**
+**Travaux réalisés lors des premières itérations :**
 
-- Conception d’une base de connaissance centrale accessible aux utilisateurs et aux agents, avec séparation entre **ingestion/qualification du besoin** et **préparation/suivi de l’implémentation**.
-- Modélisation de différentes catégories de connaissances (concepts, objets, capacités, flux, règles, événements, composants, décisions), avec statuts et cycle de vie explicites.
-- Mise en place d’un modèle de modifications contrôlées par **changesets** : proposition, contrôle des révisions, validation préalable et application atomique ; conservation de l’historique plutôt qu’effacement silencieux.
-- Séparation entre **validation déterministe** des contraintes du référentiel et **analyse sémantique** par un assistant ou un intervenant humain.
-- Architecture initiale autour de **Python, SQLite, API serveur, Docker** et interfaces d’accès pour agents via **MCP** ; prise en compte de l’authentification et de l’exposition HTTPS.
-- Déploiement d’un environnement de test sur infrastructure personnelle et qualification technique de la V1 ; campagne finale de **185 tests concluants**, avec des validations externes encore ouvertes à cette étape.
+- Modélisation de catégories de connaissances, de leurs relations et de leur cycle de vie.
+- Expérimentation de modifications contrôlées par changesets, avec contrôle des révisions, validation préalable, atomicité et conservation de l’historique.
+- Séparation entre validation déterministe des contraintes documentaires et analyse sémantique.
+- Développement et expérimentation d’interfaces d’accès pour agents via MCP, avec prise en compte de la sécurité d’accès et déploiement d’un environnement de test.
+- Qualification technique de la V1 : campagne de **185 tests concluants**, avec des validations externes encore ouvertes à cette étape.
 
-**Compétences illustrées :** architecture produit, conception de modèles et contrats de données, gouvernance des changements, intégration d’agents IA, sécurité d’accès, automatisation des vérifications, revue technique et pilotage de l’implémentation.
+**Architecture en cours de conception et d’évolution (fin 2026) :**
 
-## Système de cinq skills pour l’ingénierie logicielle assistée par IA
+- Git comme source de vérité des documents et de leur historique ; gouvernance documentaire et traçabilité des modifications.
+- Accès et édition contrôlée des connaissances projet par les agents IA.
+- Conception de mécanismes de recherche hybride (textuelle et vectorielle), d’indexation et d’analyse des dépendances.
+- Séparation entre les fonctions de gestion des connaissances et les workflows d’ingénierie logicielle qui les utilisent.
 
-**Objectif :** concevoir une chaîne de travail dans laquelle plusieurs skills spécialisés coopèrent autour d’un référentiel commun (Wikobi), en distinguant les responsabilités de cadrage, d’intégration, de modification, de préparation des travaux et d’implémentation.
+Ces orientations ne constituent pas une déclaration d’implémentation ou de qualification complète de la nouvelle architecture.
 
-**Architecture fonctionnelle définie :**
+**Compétences illustrées :** architecture produit, modélisation et contrats de données, gouvernance documentaire, gestion des changements, intégration d’agents IA, sécurité d’accès, qualification technique et revue de l’implémentation.
 
-- `skill-architect` : accompagner le cadrage, les choix d’architecture et la traçabilité des décisions.
-- `skill-integration` : intégrer et qualifier un projet ou un existant dans le dispositif.
-- `skill-modification` : préparer et encadrer les évolutions d’un projet existant.
-- `skill-producer` : organiser le passage du référentiel aux travaux cadrés et aux livrables à contrôler.
-- `skill-implementation` : articuler l’exécution du développement et des tests par un agent de codage avec le retour d’exécution et la revue.
+## Fosfora — Plateforme SaaS modulaire multi-clients
 
-**Démarche :** recherche d’une séparation des responsabilités entre cadrage, production par agent, analyse des rapports, revue et corrections ; appui sur des méthodes de conception et d’évaluation architecturale (notamment **QAW, ADD, ADR, ATAM**) en les adaptant à un flux de travail assisté par LLM.
+**Objectif :** conception d’une plateforme SaaS modulaire multi-clients et de son architecture d’hébergement, avec isolation des données.
 
-**État d’avancement (octobre 2026) :** **cadrage et documentation V0 des cinq skills** publiés dans le dépôt de travail ; contrats d’intégration, orchestration complète et implémentation encore à préciser et à valider. La réalisation d’un système entièrement autonome n’est **pas revendiquée**.
+**Travaux de conception :**
+
+- Architecture applicative mutualisée et isolation des données des clients.
+- Étude de l’architecture d’hébergement et des ressources nécessaires à l’exploitation des applications SaaS.
+- Prise en compte de la sécurité, des sauvegardes et de la continuité de service dans les choix d’architecture.
+
+**État d’avancement :** projet personnel en cours de conception ; aucun déploiement commercial ni exploitation client en production n’est revendiqué.
+
+## Ingénierie logicielle assistée par IA
+
+- Conception et expérimentation de workflows spécialisés distinguant les responsabilités de spécification, d’architecture, de développement et de tests.
+- Étude et adaptation de méthodes de conception et d’évaluation architecturale (notamment QAW, ADD, ADR et ATAM) à des processus assistés par LLM.
+- Réalisation d’un **prototype d’agent d’analyse de sécurité du code**.
+- Recherche de mécanismes de traçabilité, de contrôle des changements et de validation des résultats produits par les agents.
+
+Le système initial de cinq skills, cadré et documenté en octobre 2026, correspond à une étape historique de cette démarche et n’est plus l’organisation retenue. La réalisation d’un système entièrement autonome n’est pas revendiquée.
 
 ## Pratique des LLM et agents de développement
 
