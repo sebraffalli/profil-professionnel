@@ -159,6 +159,56 @@ Direction d’une **EURL pendant plus de treize ans** et activité indépendante
 
 **Outil spécifique développé :** un utilitaire CLI en PHP pour piloter les migrations de schéma et de données sur plusieurs bases clients. Utilisation durant la vie du produit.
 
+### Gestion financière et budgétaire
+
+- Gestion financière de l'EURL : budgets, estimation des coûts, devis et facturation.
+- Gestion du budget technique et d'infrastructure d'ILABS dans le cadre de la collaboration entre les deux structures ; les dépenses d'hébergement concernées étaient prises en charge par ILABS.
+- Gestion autonome de la charge de travail et respect des engagements de livraison auprès des clients, sans dispositif formalisé de planification de projet.
+
+### Encadrement et transfert de compétences
+
+Tincdev n'employait pas de salarié.
+
+- Encadrement d'un stagiaire pendant trois mois.
+- Encadrement technique à partir de 2016 d'un apprenti ingénieur appartenant à ILABS, qui a quitté cette société en 2021.
+- Accompagnement et formation des utilisateurs lors des déploiements.
+
+### Qualité logicielle et gestion des versions
+
+- Gestion du code source et des versions avec Git, notamment via GitLab auto-hébergé ; dates d'adoption et autres outils historiques non précisément établis.
+- Vérifications manuelles et validation fonctionnelle des évolutions avec les clients avant livraison, sans processus de recette formalisé.
+- Rédaction de documentation technique ; documentation du code non systématique.
+- Pas de stratégie formalisée de tests unitaires, fonctionnels et de non-régression.
+
+### Exploitation et continuité de service
+
+- Mises en production manuelles, associées à des scripts de migration de bases de données permettant un retour arrière et à la possibilité de revenir à une version antérieure du code avec Git.
+- Mise en œuvre de sauvegardes et de mécanismes de restauration, sans plan de reprise d'activité formalisé.
+- Supervision basique avec alertes par courrier électronique ; observation manuelle des performances et de la consommation des ressources, sans suivi automatisé systématique.
+- Pratiques opérationnelles d'exploitation ; documentation technique et de sécurisation des infrastructures, mais absence de procédures formalisées de déploiement, de retour arrière et de sauvegarde.
+
+### Sécurité et protection des données personnelles
+
+- Prise en compte de la sécurité dès la conception, contrôle des habilitations par ACL, séparation des rôles et isolation des données des clients.
+- Mise en œuvre de mécanismes de protection de l'authentification, des sessions et des communications HTTPS ; obtention déclarée d'une note A+ lors d'une évaluation de la configuration TLS.
+- Journalisation systématique en base des opérations de création, de modification et de suppression des données.
+- Durcissement des serveurs Linux, pare-feu, mises à jour de sécurité et surveillance des tentatives de connexion.
+- Recherche et correction des vulnérabilités par tests manuels et examen du code, avec utilisation ponctuelle de Sonar, sans analyse automatisée systématique.
+- Recours à un prestataire externe pour un audit de sécurité dans le cadre du chantier RGPD ; cartographie des données personnelles collectées et mise en œuvre de mécanismes d'exercice des droits, dont l'effacement et l'extraction.
+
+Ces éléments décrivent des pratiques historiques et ne constituent pas une certification de conformité RGPD ni une attestation de sécurité actuelle. Les détails sensibles des configurations ne sont pas publiés.
+
+### Optimisation et sobriété des ressources
+
+- Mutualisation des ressources applicatives entre clients dès la conception de Cyclise.
+- Optimisation des requêtes SQL et des index.
+- Mise en cache ciblée de données de référence et des résultats de traitements coûteux, notamment les statistiques.
+- Observation de la consommation CPU et mémoire et optimisation des pages gourmandes en ressources.
+- Dimensionnement et évolution progressive de l'infrastructure selon les besoins : environ trois ou quatre évolutions de serveur sur les dix-sept années du cycle de vie de Cyclise, y compris au-delà de la période Tincdev (estimation déclarée).
+- Réduction du nombre de bibliothèques JavaScript lorsque cela était possible, dans une logique de frugalité.
+
+Ces pratiques relèvent de l'optimisation et de la sobriété technique, sans application revendiquée d'un référentiel formel d'écoconception ni mesure d'impact environnemental. Aucune démarche spécifique d'optimisation du stockage ou de prolongation de la durée de vie des équipements n'est revendiquée. L'accessibilité numérique n'a pas fait l'objet d'une démarche dédiée sur Cyclise.
+
 ### Autres réalisations applicatives
 
 - **Restauration collective :** développement d'un logiciel métier de gestion de recettes, menus, bon de commande, approvisionnements et stocks.
