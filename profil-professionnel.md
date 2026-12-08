@@ -4,7 +4,7 @@
 
 **Architecte logiciel / Architecte applicatif · Tech Lead · Développeur backend senior · Direction technique / CTO (PME & SaaS)**  
 **Perpignan · Occitanie · France | Présentiel local, hybride régional, télétravail intégral**  
-**Version publique : 8 décembre 2026**
+**Version publique : 8 décembre 2026 (révision complétée)**
 
 > **Ce document est conçu pour être interrogé avec un assistant IA (LLM).** Il contient des informations structurées sur mon parcours, mes responsabilités, mes projets et les technologies que j'ai réellement pratiquées. Il complète mon CV synthétique, sans le remplacer.
 
@@ -89,7 +89,7 @@ L'entreprise comptait sept personnes : une directrice, deux développeurs à tem
 
 **Responsabilités exercées :**
 
-- Répartition des tâches entre les développeurs et estimation des charges de développement.
+- Répartition des tâches entre les développeurs et estimation des charges de développement en jours-homme.
 - Définition des priorités techniques en collaboration avec la directrice.
 - Rédaction des spécifications techniques destinées aux développeurs.
 - Revue et validation du code.
@@ -97,10 +97,12 @@ L'entreprise comptait sept personnes : une directrice, deux développeurs à tem
 - Suivi de l'avancement des développements conjointement avec la directrice.
 - Validation des livraisons avant mise en production.
 - Participation au recrutement des développeurs et des apprentis.
+- Définition du cadre de travail technique (Linux, workflows Git, méthodes de déploiement), sans imposer de méthode Agile formelle ni d'outils individuels de développement.
+- Suivi de la progression des développeurs et apprentis, échanges avec la direction sur leurs compétences et difficultés ; participation au suivi pédagogique en lien avec les établissements de formation.
 
 Le pilotage était opérationnel et technique, sans mise en place de réunions techniques formalisées. La priorisation et le suivi de l'avancement étaient partagés avec la direction ; la participation au recrutement ne vaut pas revendication d'une responsabilité exclusive de recrutement.
 
-### Stabilisation d'une plateforme SaaS pour organismes de formation
+### Stabilisation d'une plateforme SaaS pour organismes de formation (Qualifop)
 
 **Contexte :** application existante présentant des difficultés de charge, de stabilité des déploiements, de sécurité et de dette technique sur les composants front-end, backend et base de données.
 
@@ -110,6 +112,9 @@ Le pilotage était opérationnel et technique, sans mise en place de réunions t
 - Mise à niveau de composants API Platform, retrait de modules Symfony obsolètes et rationalisation des groupes d'API.
 - Diagnostic de problèmes de couplage entre front-end et API et de dégradation des données.
 - Stabilisation des processus de build **Vue.js / Quasar** : rationalisation des gestionnaires de paquets et mise en cohérence de l'organisation front-end.
+- Pratique de la réutilisation de composants front-end ; définition et application de conventions de code.
+- Utilisation de **Swagger et OpenAPI** pour les API de Qualifop.
+- Tests fonctionnels manuels de bout en bout et vérifications ponctuelles de non-régression. La documentation utilisateur relevait principalement de la direction.
 - Participation à la définition d’évolutions d’architecture et à la rédaction de spécifications techniques.
 - Évaluation des compromis entre correction de la dette technique, risques de production et demandes d’évolutions fonctionnelles ; présentation de recommandations techniques.
 
@@ -121,6 +126,14 @@ Le pilotage était opérationnel et technique, sans mise en place de réunions t
 - Mise en place et utilisation de **Traefik** et **Portainer**.
 - Automatisation des déploiements applicatifs.
 - Migration d'une chaîne **GitLab CI/CD vers Gitea et Drone CI**.
+- Mise en place de GitLab puis de Gitea ; branches Git dédiées aux fonctionnalités, à la recette et à la production.
+- Automatisation de l'installation des dépendances, des builds, de la construction et publication des images Docker dans un registre privé, puis du déploiement ; recours aux runners et aux mécanismes de gestion des secrets.
+- Tests fonctionnels manuels en recette avant mise en production ; absence de tests automatisés et d'outils d'analyse de vulnérabilités, des dépendances ou de qualité du code intégrés aux pipelines de cette période.
+- Optimisation des pipelines et suivi des durées d'exécution, des échecs et de l'historique des déploiements dans GitLab CI puis Drone CI ; pas d'optimisation spécifique de la taille des builds/images revendiquée.
+- Utilisation du rollback Docker Swarm ; sauvegardes automatisées, restaurées en environnement de test pour reproduire les conditions de production.
+- Règles opérationnelles de mise en production : pas de déploiement le vendredi sauf urgence ; interventions longues en dehors des horaires de travail des clients ou le week-end.
+- Vérification des mises à jour système, des dépendances et des images Docker au minimum une fois par semaine.
+- Documentation générale de l'infrastructure sans cartographie graphique ; pas de guides détaillés des configurations Docker Swarm, Traefik, Portainer, des pipelines ou des procédures de déploiement et de sauvegarde.
 
 Cette activité relève de la maîtrise de l'environnement de production des applications, sans revendiquer un métier d'ingénieur Kubernetes ou de spécialiste DevOps exclusivement infrastructure.
 
@@ -149,6 +162,7 @@ Direction d’une **EURL pendant plus de treize ans** et activité indépendante
 
 - Conception des modèles de données et des évolutions fonctionnelles.
 - Développement du backend et de l'interface métier ; maintien des compatibilités nécessaires en production.
+- Pratique de la réutilisation de composants front-end sur Cyclise.
 - Mise en œuvre des migrations de schéma et de données sur des bases clientes isolées.
 - Suivi des infrastructures, mises en production et continuité de service.
 - Support technique, documentation et formations lors des déploiements.
@@ -161,7 +175,7 @@ Direction d’une **EURL pendant plus de treize ans** et activité indépendante
 
 ### Gestion financière et budgétaire
 
-- Gestion financière de l'EURL : budgets, estimation des coûts, devis et facturation.
+- Gestion financière de l'EURL : budgets, estimation des charges en jours-homme et des coûts, devis et facturation.
 - Gestion du budget technique et d'infrastructure d'ILABS dans le cadre de la collaboration entre les deux structures ; les dépenses d'hébergement concernées étaient prises en charge par ILABS.
 - Gestion autonome de la charge de travail et respect des engagements de livraison auprès des clients, sans dispositif formalisé de planification de projet.
 
@@ -176,8 +190,9 @@ Tincdev n'employait pas de salarié.
 ### Qualité logicielle et gestion des versions
 
 - Gestion du code source et des versions avec Git, notamment via GitLab auto-hébergé ; dates d'adoption et autres outils historiques non précisément établis.
-- Vérifications manuelles et validation fonctionnelle des évolutions avec les clients avant livraison, sans processus de recette formalisé.
-- Rédaction de documentation technique ; documentation du code non systématique.
+- Vérifications manuelles, tests fonctionnels de bout en bout sur Cyclise et contrôles ponctuels de non-régression ; validation des évolutions avec les clients avant livraison, sans processus de recette formalisé.
+- Définition et application de conventions de code.
+- Rédaction de documentation technique ; expérimentation de PHPDoc sur Cyclise, abandonnée sans généralisation à l'ensemble du code.
 - Pas de stratégie formalisée de tests unitaires, fonctionnels et de non-régression.
 
 ### Exploitation et continuité de service
@@ -211,7 +226,7 @@ Ces pratiques relèvent de l'optimisation et de la sobriété technique, sans ap
 
 ### Autres réalisations applicatives
 
-- **Restauration collective :** développement d'un logiciel métier de gestion de recettes, menus, bon de commande, approvisionnements et stocks.
+- **Restauration collective :** développement d'un logiciel métier de gestion de recettes, menus, bon de commande, approvisionnements et stocks (RestoManagerPro) ; pratique du maquettage/prototypage d'interfaces en amont du développement, également sur d'autres projets applicatifs.
 - **Centrale d'achat :** conception et développement d'un outil de gestion de catalogues et de références multi-fournisseurs.
 - **Immobilier :** reprise d'une application web, améliorations front-end/backend et optimisation des mécanismes d'indexation destinés aux moteurs de recherche.
 - **Téléphonie et SMS :** maintien et évolution de services historiques, dont une chaîne de transformation de messages issus d’un environnement industriel vers l’envoi de SMS.
@@ -348,7 +363,7 @@ Ces produits ont également constitué une expérience des contraintes de commer
 Pilotage simultané de deux à trois projets habituellement, jusqu'à quatre en parallèle au maximum, en complément des responsabilités de développement et d'exploitation.
 
 - Rédaction de cahiers des charges et de spécifications fonctionnelles et techniques à partir des orientations définies par la direction technique ; pas de dossier d'architecture formel revendiqué.
-- Estimation des temps de développement et planification par diagrammes de Gantt.
+- Estimation des charges de développement en jours-homme et planification par diagrammes de Gantt.
 - Recherche de solutions techniques à moindre coût, sans responsabilité directe de gestion budgétaire ni d'achat.
 - Affectation des ressources, suivi de l'avancement et traitement des difficultés techniques.
 - Participation aux réunions hebdomadaires de suivi et rédaction de comptes rendus.
@@ -357,7 +372,7 @@ Pilotage simultané de deux à trois projets habituellement, jusqu'à quatre en 
 - Utilisation de procédures de développement, de fabrication, de maintenance et de fiches d'actions correctives et préventives.
 - Gestion des sources avec CVS, puis Subversion.
 - Pratiques de gestion des versions, branches, tags, changelogs, environnements de test et procédures de livraison et de retour arrière.
-- Tests unitaires ponctuels sur des composants critiques ; tests d'intégration et fonctionnels selon les projets, généralement sur des serveurs de test.
+- Tests unitaires ponctuels sur des composants critiques ; tests d'intégration et fonctionnels selon les projets, généralement sur des serveurs de test ; tests de bout en bout des applications Audiotel.
 - Participation à des essais de montée en charge des serveurs VPN afin d'en déterminer les limites de capacité. Pas de tests de charge AudioServ jugés viables avec les moyens techniques alors disponibles.
 - Aucune démarche spécifique d'accessibilité numérique revendiquée pour cette période.
 
@@ -369,6 +384,7 @@ Ces pratiques ont évolué durant la période, avec des niveaux de formalisation
 - Revue et validation du code de l'apprenti et, plus ponctuellement, du code des autres développeurs.
 - Pas de participation au recrutement des développeurs ou des apprentis.
 - Formation au développement applicatif, à l'architecture du serveur, au diagnostic et à la maintenance.
+- Rédaction de manuels et guides utilisateurs, ainsi que de guides techniques d'installation, de déploiement et de maintenance.
 - Transfert de compétences visant à assurer la continuité opérationnelle de l'activité Audiotel pendant les absences.
 - Pilotage fonctionnel de développeurs et encadrement d'activités de maintenance.
 - Participation directe ou partagée aux échanges clients et au cadrage des besoins.
@@ -394,7 +410,7 @@ L'organisation reposait sur des responsabilités identifiées, une forte autonom
 
 # 4. Travaux récents — IA et ingénierie logicielle (2026)
 
-Les projets ci-dessous relèvent de **travaux personnels récents de conception, de développement et d’expérimentation**. Ils complètent les expériences professionnelles ci-dessus et ne sont pas présentés comme des déploiements clients commerciaux.
+Les projets ci-dessous relèvent de **travaux personnels récents de conception, de développement et d’expérimentation**, menés depuis mars 2026. Ils complètent les expériences professionnelles ci-dessus et ne sont pas présentés comme des déploiements clients commerciaux.
 
 ## Wikobi — Gestion des connaissances et du contexte projet pour agents IA
 
@@ -408,7 +424,7 @@ Les projets ci-dessous relèvent de **travaux personnels récents de conception,
 - Expérimentation de modifications contrôlées par changesets, avec contrôle des révisions, validation préalable, atomicité et conservation de l’historique.
 - Séparation entre validation déterministe des contraintes documentaires et analyse sémantique.
 - Développement et expérimentation d’interfaces d’accès pour agents via MCP, avec prise en compte de la sécurité d’accès et déploiement d’un environnement de test.
-- Qualification technique de la V1 : campagne de **185 tests concluants**, avec des validations externes encore ouvertes à cette étape.
+- Qualification technique de la V1 (initialement SDE, développée en Go) : campagne de **185 tests concluants**, avec des validations externes encore ouvertes à cette étape. Tests unitaires produits avec assistance d'agents IA, sous contrôle humain ; qualification également par utilisation effective du produit.
 
 **Architecture en cours de conception et d’évolution (fin 2026) :**
 
@@ -433,12 +449,25 @@ Ces orientations ne constituent pas une déclaration d’implémentation ou de q
 
 **État d’avancement :** projet personnel en cours de conception ; aucun déploiement commercial ni exploitation client en production n’est revendiqué.
 
+## WSP — WorkSpace Plane (environnement de travail partagé pour agents)
+
+**Objectif :** expérimenter un environnement partagé permettant à des agents de développement et de vérification d'accéder au code et à la documentation, de communiquer et de disposer des outils nécessaires à leurs missions.
+
+- Qualification initiale d'un espace partagé de type shared-plain sous Linux/WSL2, avec dépôt Git et utilisation de Scion pour l'exécution et la communication des agents.
+- Vérification croisée par deux agents de la création, modification et suppression d'un fichier partagé et de la visibilité des changements dans le même espace de travail.
+- Validation expérimentale de la publication de rapports de qualification dans Git (commit et push) et identification du besoin de coordination des opérations sur l'index Git partagé.
+- Vérification initiale des outils disponibles ; l'ensemble des outils et workflows n'est pas encore qualifié.
+
+**État d'avancement :** preuve de concept personnelle ; ni environnement multi-agents entièrement autonome ni exploitation client en production revendiqués.
+
 ## Ingénierie logicielle assistée par IA
 
 - Conception et expérimentation de workflows spécialisés distinguant les responsabilités de spécification, d’architecture, de développement et de tests.
 - Étude et adaptation de méthodes de conception et d’évaluation architecturale (notamment QAW, ADD, ADR et ATAM) à des processus assistés par LLM.
 - Réalisation d’un **prototype d’agent d’analyse de sécurité du code**.
 - Recherche de mécanismes de traçabilité, de contrôle des changements et de validation des résultats produits par les agents.
+- Mise en place expérimentale et documentation de procédures CI/CD avec Gitea et GitHub Actions dans le cadre d'une usine logicielle personnelle.
+- Les choix d'architecture, la définition des exigences et les arbitrages restent sous responsabilité humaine ; les agents assistent la production documentaire, l'implémentation et les tests. L'analyse de sécurité intégrée à la qualification reste en cours d'étude.
 
 Le système initial de cinq skills, cadré et documenté en octobre 2026, correspond à une étape historique de cette démarche et n’est plus l’organisation retenue. La réalisation d’un système entièrement autonome n’est pas revendiquée.
 
@@ -486,6 +515,15 @@ Il s’agit d’une **responsabilité produit exercée de manière concrète**, 
 
 **Positionnement :** ces acquis peuvent être pertinents pour un rôle de **CTO opérationnel / directeur technique dans une PME ou un éditeur SaaS**, en particulier lorsque l’architecture, la production et l’implication dans le produit sont centrales. Les responsabilités de direction de grands départements, les budgets IT de grande entreprise et le pilotage d’équipes nombreuses ne sont **pas documentés** ici.
 
+## Pratiques de pilotage et de développement des compétences
+
+- Estimation des charges en jours-homme chez Navista et ILABS, ainsi que pour les devis chez Tincdev ; planification par Gantt chez Navista. Pas de comparaison des charges estimées et réelles ni d'indicateurs formalisés de performance projet revendiqués.
+- Identification et traitement opérationnels des risques techniques, sans registre documentaire formalisé des risques.
+- Validation explicite des cahiers des charges, devis ou orientations techniques par le client ou la direction selon les projets et les périodes.
+- Sélection de prestataires, fournisseurs et hébergeurs selon les besoins et les contraintes économiques ; le périmètre des responsabilités d'achat et de budget variait selon les fonctions exercées.
+- Veille technologique régulière via Daily.dev, LinkedIn, presse spécialisée et recherches ciblées ; partage des informations pertinentes avec les équipes et la direction.
+- Transmission des connaissances par accompagnement, explications et démonstrations techniques, revues de code et suivi de la progression des développeurs et apprentis ; participation au suivi pédagogique et communication des appréciations à la direction. Pas de programme d'ateliers ni de plan formalisé d'objectifs d'apprentissage revendiqués.
+
 # 6. Compétences — niveau d’expérience documenté
 
 Cette section distingue l'expérience d'usage en production, l'expérience en environnement projet et les technologies historiques. Elle vise à faciliter les analyses d'adéquation sans exagérer la profondeur de pratique.
@@ -501,9 +539,13 @@ Cette section distingue l'expérience d'usage en production, l'expérience en en
 - **Bash :** automatisation et scripts système Linux.
 - **C/C++ :** expérience historique significative en systèmes et services temps réel, architecture événementielle, machines à états, threads POSIX, gestion de processus et communications interprocessus par files de messages ; pratique actuelle moins régulière, remise à niveau à prévoir pour une fonction principalement en C++.
 - **API REST :** conception et exploitation ; **SOAP / XML-RPC :** intégration de systèmes métier historiques.
+- **Swagger / OpenAPI :** utilisation sur Qualifop.
 
-## Données
+## Modélisation, spécifications et données
 
+- Pratique d'UML et des modèles conceptuels de données (MCD) au cours du parcours ; utilisation d'outils de rétro-modélisation graphique des schémas de bases de données existants. Périodes et types précis de diagrammes UML non établis.
+- Validation par conformité au cahier des charges, présentation des réalisations et prise en compte des retours clients ; pas de pratique revendiquée des User Stories ni de définition préalable formalisée des critères d'acceptation.
+- Rédaction de documentation d'onboarding technique pour l'installation, la configuration et l'utilisation des environnements de développement.
 - **MySQL :** maîtrise de la modélisation, de l'optimisation, de l'exploitation et des migrations de données ; expérience longue en production.
 - **PostgreSQL :** expérience en projet, sans exploitation en production documentée dans le dossier source.
 - **Architectures de données multi-clients :** isolation par base, évolutions de schémas, migration contrôlée, compatibilité en production.
