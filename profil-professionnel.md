@@ -226,6 +226,10 @@ Recrutement lors du démarrage opérationnel de l'entreprise, avec pour premièr
 
 Évolution progressive vers des responsabilités d'architecture logicielle, d'exploitation, d'encadrement et de gestion de projets techniques, tout en conservant une activité de développement.
 
+Les intitulés contractuels exacts ne sont pas retrouvés à ce jour ; « analyste développeur », puis « chef de projet » correspondent aux souvenirs de l'époque. Les intitulés de la présente section décrivent les fonctions effectivement exercées.
+
+**Organisation de l'entreprise :** jusqu'à une douzaine de salariés selon les souvenirs de l'époque, avec des effectifs variables, notamment environ six à sept développeurs selon les périodes, des fonctions de support, de direction, d'administration, commerciales et qualité. Ces estimations ne représentent pas nécessairement des effectifs simultanés.
+
 ### Conception et développement d'AudioServ — Serveur d'applications téléphoniques
 
 Responsabilité technique de bout en bout de l'activité Audiotel, depuis l'étude des solutions jusqu'à l'exploitation en production.
@@ -271,6 +275,7 @@ Responsabilité directe de l'infrastructure Audiotel :
 - Exploitation d'une plateforme fonctionnant 24 h/24 et 7 j/7.
 - Mise en place, au sein de l'équipe, d'un dispositif de supervision comprenant des contrôles actifs des services matériels, la détection des défaillances, le redémarrage automatique, les alertes SMS et l'administration à distance.
 - Journalisation et suivi de l'état de fonctionnement des services.
+- Serveur de développement également utilisable en secours, équipé d'une carte de téléphonie NMS de capacité inférieure à celle de production. Absence d'accès RNIS T2 de secours disponible à l'époque ; la continuité de service n'était donc pas intégralement redondée.
 
 **Repères de production :**
 
@@ -340,23 +345,29 @@ Ces produits ont également constitué une expérience des contraintes de commer
 
 ### Gestion de projets techniques et démarche qualité
 
-Pilotage simultané de plusieurs projets, jusqu'à trois en parallèle, en complément des responsabilités de développement et d'exploitation.
+Pilotage simultané de deux à trois projets habituellement, jusqu'à quatre en parallèle au maximum, en complément des responsabilités de développement et d'exploitation.
 
-- Rédaction de cahiers des charges à partir des orientations définies par la direction technique.
+- Rédaction de cahiers des charges et de spécifications fonctionnelles et techniques à partir des orientations définies par la direction technique ; pas de dossier d'architecture formel revendiqué.
 - Estimation des temps de développement et planification par diagrammes de Gantt.
+- Recherche de solutions techniques à moindre coût, sans responsabilité directe de gestion budgétaire ni d'achat.
 - Affectation des ressources, suivi de l'avancement et traitement des difficultés techniques.
 - Participation aux réunions hebdomadaires de suivi et rédaction de comptes rendus.
 - Validation technique des réalisations, distincte de la recette avant commercialisation assurée par le responsable qualité.
-- Participation collective à la mise en place d'une démarche qualité ISO 9000.
+- Participation collective à la mise en place d'une démarche qualité ISO 9000, notamment par l'application et le cadrage des procédures pour les adapter aux pratiques opérationnelles ; pas de responsabilité de rédaction intégrale des procédures revendiquée.
 - Utilisation de procédures de développement, de fabrication, de maintenance et de fiches d'actions correctives et préventives.
 - Gestion des sources avec CVS, puis Subversion.
 - Pratiques de gestion des versions, branches, tags, changelogs, environnements de test et procédures de livraison et de retour arrière.
+- Tests unitaires ponctuels sur des composants critiques ; tests d'intégration et fonctionnels selon les projets, généralement sur des serveurs de test.
+- Participation à des essais de montée en charge des serveurs VPN afin d'en déterminer les limites de capacité. Pas de tests de charge AudioServ jugés viables avec les moyens techniques alors disponibles.
+- Aucune démarche spécifique d'accessibilité numérique revendiquée pour cette période.
 
 Ces pratiques ont évolué durant la période, avec des niveaux de formalisation et de maturité variables.
 
 ### Encadrement, relation client et collaboration technique
 
 - Encadrement d'un apprenti ingénieur pendant trois ans (2003–2006).
+- Revue et validation du code de l'apprenti et, plus ponctuellement, du code des autres développeurs.
+- Pas de participation au recrutement des développeurs ou des apprentis.
 - Formation au développement applicatif, à l'architecture du serveur, au diagnostic et à la maintenance.
 - Transfert de compétences visant à assurer la continuité opérationnelle de l'activité Audiotel pendant les absences.
 - Pilotage fonctionnel de développeurs et encadrement d'activités de maintenance.
