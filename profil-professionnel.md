@@ -4,7 +4,7 @@
 
 **Architecte logiciel / Architecte applicatif · Tech Lead · Développeur backend senior · Direction technique / CTO (PME & SaaS)**  
 **Perpignan · Occitanie · France | Présentiel local, hybride régional, télétravail intégral**  
-**Version publique : 2 décembre 2026**
+**Version publique : 8 décembre 2026**
 
 > **Ce document est conçu pour être interrogé avec un assistant IA (LLM).** Il contient des informations structurées sur mon parcours, mes responsabilités, mes projets et les technologies que j'ai réellement pratiquées. Il complète mon CV synthétique, sans le remplacer.
 
@@ -80,6 +80,25 @@ Ces éléments concernent des réalisations historiques, pas une déclaration de
 **Septembre 2022 – février 2026 | Perpignan**
 
 Intervention sur des plateformes SaaS métier existantes, avec priorité à la réduction des risques techniques, à la continuité de service et à la fiabilisation de la production.
+
+**Intitulé contractuel (bulletin de salaire) :** Direction de Projet.
+
+### Organisation de l'équipe et responsabilités de pilotage
+
+L'entreprise comptait sept personnes : une directrice, deux développeurs à temps plein (full-stack et front-end), trois développeurs apprentis (full-stack, front-end avec interventions sur les API, et backend) et moi-même.
+
+**Responsabilités exercées :**
+
+- Répartition des tâches entre les développeurs et estimation des charges de développement.
+- Définition des priorités techniques en collaboration avec la directrice.
+- Rédaction des spécifications techniques destinées aux développeurs.
+- Revue et validation du code.
+- Accompagnement technique et formation des apprentis.
+- Suivi de l'avancement des développements conjointement avec la directrice.
+- Validation des livraisons avant mise en production.
+- Participation au recrutement des développeurs et des apprentis.
+
+Le pilotage était opérationnel et technique, sans mise en place de réunions techniques formalisées. La priorisation et le suivi de l'avancement étaient partagés avec la direction ; la participation au recrutement ne vaut pas revendication d'une responsabilité exclusive de recrutement.
 
 ### Stabilisation d'une plateforme SaaS pour organismes de formation
 
